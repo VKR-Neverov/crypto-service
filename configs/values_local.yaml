@@ -1,0 +1,8 @@
+kafka-brokers: kafka-stg:9094
+
+redis-host: crypto-service-redis-local:6379
+
+endpoints:
+  polygon-rpc-url: https://polygon-mumbai.g.alchemy.com/v2/pmE1QpDGRjhuovpWkSCtfvSgcYaSyTxq
+  arbitrum-rpc-url: https://arb-sepolia.g.alchemy.com/v2/ApPFAiiBsEPTkVql9kzenrfnrienC2F5
+  optimism-rpc-url: https://opt-sepolia.g.alchemy.com/v2/P9P-HBxrLBc59gNg8WsP1NkgyA4BcdWl

@@ -1,0 +1,20 @@
+type: google.api.Service
+config_version: 3
+
+http:
+  rules:
+    - selector: crypto_service.CryptoService.AcceptCrypto
+      post: /crypto_service.CryptoService.AcceptCrypto
+      body: '*'
+    - selector: crypto_service.CryptoService.Transfer
+      post: /crypto_service.CryptoService.Transfer
+      body: '*'
+    - selector: crypto_service.CryptoService.CreateWallet
+      post: /crypto_service.CryptoService.CreateWallet
+      body: '*'
+    - selector: crypto_service.CryptoService.ListWallets
+      post: /crypto_service.CryptoService.ListWallets
+      body: '*'
+    - selector: crypto_service.CryptoService.GetBalance
+      post: /crypto_service.CryptoService.GetBalance
+      body: '*'

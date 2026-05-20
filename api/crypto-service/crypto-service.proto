@@ -1,0 +1,125 @@
+syntax = "proto3";
+
+package crypto_service;
+
+option go_package = "github.com/fidesy-pay/crypto-service;crypto_service";
+
+import "google/protobuf/timestamp.proto";
+
+service CryptoService {
+  rpc AcceptCrypto(AcceptCryptoRequest) returns (AcceptCryptoResponse);
+  rpc Transfer(TransferRequest) returns (TransferResponse);
+  rpc CreateWallet(CreateWalletRequest) returns(Wallet);
+  rpc ListWallets(ListWalletsRequest) returns(ListWalletsResponse);
+  rpc GetBalance(GetBalanceRequest) returns(GetBalanceResponse);
+  rpc SuggestGasPrice(SuggestGasPriceRequest) returns(SuggestGasPriceResponse);
+  rpc SuggestFee(SuggestFeeRequest) returns(SuggestFeeResponse);
+  rpc ListTransactions(ListTransactionsRequest) returns(ListTransactionsResponse);
+}
+
+message AcceptCryptoRequest {
+  string chain = 1;
+  string token = 2;
+  string invoice_id = 3;
+}
+
+message AcceptCryptoResponse {
+  string address = 1;
+}
+
+message TransferRequest {
+  string client_id = 1;
+
+  // One of 3
+  optional string invoice_id = 2;
+  optional string receiver_address = 3;
+  optional string receiver_client_id = 4;
+
+  optional uint64 gas_limit = 10;
+  optional uint64 gas_price = 11;
+  double amount = 12;
+  string chain = 13;
+}
+
+message TransferResponse {
+  string transaction_hash = 1;
+}
+
+message Wallet {
+  string address = 1;
+  double balance = 2;
+  string chain = 3;
+  string client_id = 4;
+}
+
+message CreateWalletRequest {
+  string client_id = 1;
+}
+
+message ListWalletsRequest {
+  message Filter {
+    repeated string client_id_in = 1;
+    repeated string address_in = 2;
+  }
+
+  Filter filter = 1;
+}
+
+message ListWalletsResponse {
+  repeated Wallet wallets = 1;
+}
+
+message GetBalanceRequest {
+  string address = 1;
+  string chain = 2;
+  string token = 3;
+  // do not use cache to get price
+  optional bool without_cache = 4;
+}
+
+message GetBalanceResponse {
+  double balance = 1;
+}
+
+message SuggestGasPriceRequest {
+  string chain = 1;
+}
+
+message SuggestGasPriceResponse {
+  uint64 price = 1;
+}
+
+message SuggestFeeRequest {
+  string chain = 1;
+  optional uint64 gas_limit = 2;
+}
+
+message SuggestFeeResponse {
+  uint64 fee = 1;
+}
+
+message Transaction {
+  string id = 1;
+  string from_address = 2;
+  string to_address = 3;
+  uint64 amount = 4;
+  string chain = 5;
+  string token = 6;
+  string hash = 7;
+  google.protobuf.Timestamp created_at = 8;
+}
+
+message ListTransactionsRequest {
+  message Filter {
+    repeated string address_in = 1;
+    repeated string client_id_in = 2;
+  }
+
+  Filter filter = 1;
+  uint64 page = 2;
+  uint64 per_page = 3;
+}
+
+message ListTransactionsResponse {
+  repeated Transaction transactions = 1;
+}

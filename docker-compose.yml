@@ -1,0 +1,34 @@
+version: '3'
+
+networks:
+  zoo:
+    external: true
+
+services:
+  database-local:
+    container_name: crypto-service-db-local
+    image: postgres
+    restart: always
+    networks:
+      - zoo
+    volumes:
+      - crypto-service-db-local-volume:/var/lib/postgresql
+    ports:
+      - "26201:5432"
+    environment:
+      POSTGRES_USER: crypto-service
+      POSTGRES_PASSWORD: crypto-service
+      POSTGRES_DB: crypto-service
+  cache-local:
+    container_name: crypto-service-redis-local
+    image: redis:6.2-alpine
+    restart: always
+    command: redis-server --save 20 1 --loglevel warning --requirepass crypto-service
+    networks:
+      - zoo
+    volumes:
+      - crypto-service-redis-stg-volume:/var/lib/redis/data
+
+volumes:
+  crypto-service-db-local-volume:
+  crypto-service-redis-stg-volume:
